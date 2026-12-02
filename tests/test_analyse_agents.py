@@ -145,3 +145,24 @@ def test_controle_en_echec_compte_separement():
     assert len(analyse["actions_correctives"]) == 1
     assert len(analyse["actions_verification"]) == 1
     assert analyse["score_technique"] == 50
+
+
+def test_conservation_des_controles_et_preuves():
+    resultat = resultat_test()
+    analyse = analyser_agent(resultat)
+
+    assert analyse["controles"] == resultat["checks"]
+    assert len(analyse["controles"]) == 3
+
+    for controle in analyse["controles"]:
+        assert "evidence" in controle
+
+
+def test_conservation_preuves_dans_les_actions():
+    resultat = analyser_agent(resultat_test())
+
+    corrective = resultat["actions_correctives"][0]
+    verification = resultat["actions_verification"][0]
+
+    assert corrective["evidence"] == {"source": "test"}
+    assert verification["evidence"] == {"source": "test"}

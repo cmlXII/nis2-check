@@ -81,6 +81,11 @@ def analyser_agent(resultat):
     return {
         "asset": resultat["asset"],
         "agent": resultat["agent"],
+        "collected_at": resultat["collected_at"],
+
+        # Détail complet des contrôles et de leurs preuves
+        "controles": checks,
+
         "score_technique": score,
         "taux_couverture": couverture,
         "total_controles": total,
@@ -96,21 +101,25 @@ def analyser_agent(resultat):
         ),
         "statuts": dict(compteur_statuts),
         "severites": dict(compteur_severites),
+
         "actions_correctives": [
             {
                 "control_id": check["control_id"],
                 "severity": check["severity"],
                 "status": check["status"],
                 "message": check["message"],
+                "evidence": check.get("evidence", {}),
             }
             for check in trier_actions(actions_correctives)
         ],
+
         "actions_verification": [
             {
                 "control_id": check["control_id"],
                 "severity": check["severity"],
                 "status": check["status"],
                 "message": check["message"],
+                "evidence": check.get("evidence", {}),
             }
             for check in trier_actions(actions_verification)
         ],

@@ -11,3 +11,15 @@ __pycache__/
 # Rapports générés
 rapport.html
 rapport.json
+
+# Historique et rapports du parc générés localement
+historique.json
+rapport_flotte.json
+rapports_agents/
+
+# Sauvegardes locales
+*.bak
+*.tmp
+
+# Dashboard HTML généré localement
+dashboard.html
